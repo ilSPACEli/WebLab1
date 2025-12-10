@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Тест по джаві</title>
+  
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <h1 class="site-title">КВІЗ</h1>
+    <nav class="main-nav">
+      <a href="index.html">ГОЛОВНА</a>
+      <a href="contact.html">КОНТАКТИ</a>
+      <a href="posts.html">СПИСОК ПОСТІВ</a>
+      <a href="#" onclick="localStorage.clear(); location.reload(); return false;">ОЧИСТИТИ ДАНІ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  
+  <section id="auth-section" class="panel quiz-container active">
+    <h2>Вхід у систему тестування</h2>
+    <div class="form-card fullwidth">
+      <form id="student-form">
+        <label>Ім'я студента: 
+          <input type="text" id="username" required minlength="2" placeholder="Ваше ім'я">
+        </label>
+        <label>Група: 
+          <input type="text" id="group" required pattern="[A-Za-zА-Яа-яЇїІіЄє0-9-]{2,10}" placeholder="Наприклад: ІА-21">
+        </label>
+        <div class="form-actions">
+          <button type="submit">Розпочати тест</button>
+        </div>
+      </form>
+    </div>
+    
+    <div id="last-results" class="notes" style="display:none; margin-top:20px;">
+      <h4>Ваш останній результат:</h4>
+      <p id="result-display"></p>
+    </div>
+  </section>
+
+  <section id="level-section" class="panel quiz-container">
+    <h2>Оберіть рівень складності</h2>
+    <div class="panelbutton">
+      <button class="buttoncont" onclick="quizApp.startLevel('easy')">Початковий</button>
+      <button class="buttoncont" onclick="quizApp.startLevel('medium')">Середній</button>
+      <button class="buttoncont" onclick="quizApp.startLevel('hard')">Складний</button>
+    </div>
+  </section>
+
+  <section id="quiz-section" class="panel quiz-container">
+    <div class="quiz-info-bar">
+      <h3 id="question-counter">Питання 1/10</h3>
+      <h3 id="timer">Час: 00:00</h3>
+    </div>
+    <hr>
+    
+    <div id="question-area">
+      </div>
+
+    <div class="form-actions">
+      <button id="next-btn" onclick="quizApp.nextQuestion()">Далі</button>
+    </div>
+  </section>
+
+  <section id="result-section" class="panel quiz-container">
+    <h2>Результати тестування</h2>
+    <div class="result-box">
+      <p>Студент: <span id="res-name"></span></p>
+      <p>Рівень: <span id="res-level"></span></p>
+      <hr style="margin: 15px 0; border-color: #B88B44;">
+      <h3>Оцінка: <span id="res-score">0</span>%</h3>
+    </div>
+    <div class="form-actions" style="margin-top:20px;">
+      <button onclick="location.reload()">Пройти ще раз</button>
+      <a href="index.html"><button>На головну</button></a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Copyright © 2025</p>
+    <p>mob: +380 99 123 45 67 | email: Friz.Bogdan@lll.kpi.ua</p>
+  </div>
+</footer>
+
+<script src="js/quiz.js"></script>
+
+</body>
+</html>

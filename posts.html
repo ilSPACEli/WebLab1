@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Пости</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <h1 class="site-title">ПОСТИ</h1>
+    <nav class="main-nav">
+      <a href="index.html">ГОЛОВНА</a>
+      <a href="quiz.html">ТЕСТ</a>
+      <a href="contact.html">КОНТАКТИ</a>
+      <a href="posts.html" style="color: #ef8300;">ПОСТИ API</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="panel">
+    <h1>Список постів (API)</h1>
+    <p>Дані отримано з <code>jsonplaceholder.typicode.com</code></p>
+    
+    <div class="form-card fullwidth" style="margin-bottom: 20px;">
+        <div class="form-actions" style="justify-content: space-between; flex-wrap: wrap;">
+            <button id="loadBtn">Завантажити пости</button>
+            <input type="text" id="searchInput" placeholder="Пошук за заголовком..." style="max-width: 300px; margin-top: 0;">
+        </div>
+        <p id="loading" class="loading" style="display: none; text-align: center;">Завантаження даних...</p>
+        <p id="error" class="error" style="display: none; text-align: center; color: #dc3545;"></p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="awards-table" id="postsTable">
+        <thead>
+          <tr>
+            <th width="10%">ID</th>
+            <th width="30%">Заголовок</th>
+            <th width="60%">Текст (прев'ю)</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+           <tr>
+               <td colspan="3" style="text-align: center;">Натисніть "Завантажити пости"</td>
+           </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Copyright © 2025</p>
+    <p>mob: +380 99 123 45 67 | email: Friz.Bogdan@lll.kpi.ua</p>
+  </div>
+</footer>
+
+<script src="js/posts.js"></script>
+
+</body>
+</html>

@@ -682,4 +682,131 @@ form.submitted{
     padding: 15px;
     margin: 15px auto;
   }
+
+}
+/* QUIZ STYLES */
+.quiz-container {
+  display: none;
+}
+
+.quiz-container.active {
+  display: block;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.question-card {
+  background: rgba(255, 255, 255, 0.05); 
+  padding: 25px;
+  border-radius: 8px;
+  border-left: 5px solid #B88B44; 
+  margin-bottom: 25px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.question-card h3 {
+  margin-top: 0;
+  color: var(--text);
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.draggable-list {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  min-height: 60px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.draggable-item {
+  background: #B88B44;
+  color: #fff;
+  padding: 8px 15px;
+  cursor: grab;
+  border-radius: 4px;
+  font-weight: bold;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  user-select: none;
+}
+
+.draggable-item:active {
+  cursor: grabbing;
+  transform: scale(0.98);
+}
+
+.drop-zone-container {
+  margin-bottom: 15px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 6px;
+}
+
+.drop-zone {
+  display: inline-block;
+  min-width: 150px;
+  min-height: 35px;
+  border: 2px dashed #B88B44;
+  vertical-align: middle;
+  margin-left: 10px;
+  background: rgba(0,0,0,0.1);
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+
+.drop-zone.drag-over {
+  background: rgba(184, 139, 68, 0.3); 
+}
+
+.result-box {
+  text-align: center;
+  border: 2px solid #B88B44;
+  padding: 30px;
+  border-radius: 10px;
+  background: rgba(0,0,0,0.2);
+  margin-top: 20px;
+}
+
+.result-box span {
+  font-weight: bold;
+  color: #B88B44;
+  font-size: 1.2em;
+}
+
+.quiz-info-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  font-family: "Philosopher", sans-serif;
+  color: var(--text);
+}
+
+/* Lr5 */
+.loading {
+    color: #ef8300;
+    font-style: italic;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+#searchInput {
+    background: #F5F5DC;
+    border: 2px solid #B88B44;
+}
+
+#searchInput:focus {
+    border-color: #ef8300;
 }
